@@ -39,3 +39,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# reverse-engineered source APKs
+src_apk/
+*.apk

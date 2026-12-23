@@ -1,0 +1,12 @@
+gradle.beforeProject { proj ->
+    def configureShortCxx = {
+        def androidExt = proj.extensions.findByName('android')
+        if (androidExt != null) {
+            def shortId = Integer.toString(Math.abs(proj.name.hashCode()), 36)
+            androidExt.externalNativeBuild.cmake.buildStagingDirectory = new File("D:/b/${shortId}")
+            androidExt.defaultConfig.externalNativeBuild.cmake.arguments("-DCMAKE_OBJECT_PATH_MAX=230")
+        }
+    }
+    proj.plugins.withId('com.android.application', configureShortCxx)
+    proj.plugins.withId('com.android.library', configureShortCxx)
+}
